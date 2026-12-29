@@ -1,0 +1,47 @@
+@import 'tailwindcss';
+
+/* Our colours. Tailwind makes classes from them: bg-lake, text-ink, ... */
+@theme {
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+  --color-lake: #0b5563;
+  --color-lake-dark: #083f4a;
+  --color-mango: #ffb629;
+  --color-ink: #15282d;
+  --color-muted: #53686e;
+  --color-mist: #dfeaec;
+  --color-line: #cfdcdf;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-mist font-sans text-ink antialiased;
+}
+
+/* Zigzag wallpaper, inspired by Rwandan imigongo art */
+.wallpaper {
+  background-color: var(--color-mist);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='48'%3E%3Cpath d='M0 20 14 6l14 14L42 6l14 14M0 32l14-14 14 14 14-14 14 14' fill='none' stroke='%230b5563' stroke-opacity='.055' stroke-width='4'/%3E%3C/svg%3E");
+}
+
+/* A new message grows a little when it arrives */
+.pop {
+  animation: pop 160ms ease-out;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pop {
+    animation: none;
+  }
+}
